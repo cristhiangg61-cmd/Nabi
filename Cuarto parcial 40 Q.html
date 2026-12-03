@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuarto parcial – 40 preguntas</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a64;--bd:#dcdad2;--ok:#1b7a43;--okb:#e3f4ea;--ko:#b3261e;--kob:#fbe7e5;--or:#d9680b;--orb:#fff0dd;--ac:#2a4d9b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--card:#222226;--tx:#ececea;--mut:#a3a29b;--bd:#38383d;--ok:#5fd18b;--okb:#17301f;--ko:#ff8a80;--kob:#3a1d1b;--or:#ffa14a;--orb:#3a2713;--ac:#8fb0ff}}
+:root[data-theme="dark"]{--bg:#17171a;--card:#222226;--tx:#ececea;--mut:#a3a29b;--bd:#38383d;--ok:#5fd18b;--okb:#17301f;--ko:#ff8a80;--kob:#3a1d1b;--or:#ffa14a;--orb:#3a2713;--ac:#8fb0ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2em 0}
+.sub{color:var(--mut);font-size:.9rem;margin:0 0 12px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--bd)}
+button{font:inherit;font-size:.85rem;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 10px;cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+button.cp{color:var(--ac);border-color:var(--ac)}
+label{font-size:.85rem;color:var(--mut);display:flex;gap:4px;align-items:center}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.st{padding:4px 10px;border-radius:999px;font-size:.85rem;font-weight:600}
+.s-ok{background:var(--okb);color:var(--ok)}.s-ko{background:var(--kob);color:var(--ko)}.s-or{background:var(--orb);color:var(--or)}
+.q{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--bd);border-radius:10px;padding:12px 14px;margin:12px 0}
+.q.ok{border-left-color:var(--ok)}.q.ko{border-left-color:var(--ko)}
+.hd{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.stem{font-weight:600;margin:0 0 6px}
+.opt{display:flex;gap:8px;padding:4px 8px;border-radius:6px;margin:2px 0}
+.opt b{min-width:1.4em}
+.opt.key{background:var(--okb)}
+.opt.bad{background:var(--kob)}
+.tag{font-size:.72rem;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:6px}
+.tag.k{background:var(--ok);color:var(--bg)}.tag.m{background:var(--ko);color:var(--bg)}.tag.mo{background:var(--ok);color:var(--bg)}
+.v{margin:8px 0 0;font-size:.92rem}
+.v .res{font-weight:700}
+.q.ok .res{color:var(--ok)}.q.ko .res{color:var(--ko)}
+.flag{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--orb);color:var(--tx);border:1px solid var(--or);font-size:.9rem}
+.flag b{color:var(--or)}
+.pista,.donde{margin-top:8px;padding:7px 10px;border-radius:8px;font-size:.9rem;border:1px solid var(--bd)}
+.pista{background:var(--okb);border-color:var(--ok)}
+.donde{background:var(--card)}
+.hl{background:var(--orb);outline:1px solid var(--or)}
+details{margin-top:18px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px}
+pre{white-space:pre-wrap;font:inherit;font-size:.88rem;margin:8px 0 0}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:.85rem;opacity:0;transition:.2s;pointer-events:none}
+#toast.s{opacity:1}
+</style></head><body><main>
+<h1>Cuarto parcial · 40 preguntas</h1>
+<p class="sub">Transcritas de las 3 fotos de PATRON_4. Ciclo celular, mitosis, meiosis y apoptosis. Interpreté las marcas naranja de las fotos como tus respuestas. Las dudosas ya fueron revisadas contra los PDF (🔑 clave mental + 📍 página/figura).</p>
+<div class="stats" id="stats"></div>
+<div class="bar">
+<button class="on" data-f="all">Todas</button><button data-f="ok">Correctas</button><button data-f="ko">Incorrectas</button><button data-f="or">Dudosas (naranja)</button>
+<button class="cp" id="cpv">Copiar visibles</button><button class="cp" id="cpa">Copiar las 40</button>
+<label><input type="checkbox" id="wk"> con clave</label>
+<button id="th">Tema</button>
+</div>
+<div id="list"></div>
+<details><summary><b>Autoprompt God: revisar dudosas con PDF</b></summary>
+<button class="cp" id="cpp" style="margin-top:8px">Copiar autoprompt</button>
+<pre id="ap">Rol: tutor quirúrgico. Objetivo: confirmar o corregir cada pregunta dudosa con evidencia del PDF, en el menor tiempo posible.
+1) Palabra ancla: saca 1–2 términos únicos del enunciado y ubícalos primero en lo subrayado (verde/amarillo) y en figuras y pies de figura; luego en el resumen y las palabras clave del final del capítulo.
+2) Evidencia: anota página y figura; cita como máximo una frase corta.
+3) Prueba cada opción: en «EXCEPTO» busca la falsa; si A–D son verdaderas, la clave es «todas». Descarta por eliminación antes de elegir.
+4) Si el PDF no cubre el tema, dilo, resuelve por lógica y marca la confianza (alta/media/baja) con la alternativa si el profe piensa distinto.
+5) Cada pregunta termina con: veredicto · 🔑 clave mental (≤12 palabras) · 📍 dónde buscarla (pág./fig.).
+6) HTML: parchea solo lo cambiado (datos + render), no reescribas el archivo; conserva marcas, filtros y botones de copiar.
+7) Respuesta final: máximo 6 líneas (qué cambió, qué sigue dudoso). Sin recapitular.</pre>
+</details>
+</main><div id="toast"></div>
+<script>
+const L="ABCDE";
+// Q(n, enunciado, [A..E], mi marca, clave, explicación, duda naranja)
+const Q=(n,s,o,m,k,e,f)=>({n,s,o,m,k,e,f:f||""});
+const D=[
+Q(1,"¿Durante cuál de las siguientes fases del ciclo celular las células principalmente crecen?",["G0","G1","G2","M","S"],"B","B","El crecimiento celular (síntesis de proteínas y organelos) ocurre sobre todo en G1."),
+Q(2,"En el ciclo celular, una Cdk mitótica está presente durante",["G1.","G2.","M.","S.","En todas las fases anteriores están presentes."],"C","E","Los niveles de Cdk son constantes en todo el ciclo; lo que oscila es la ciclina (y por tanto la actividad). Presente = en todas las fases.","Ambigua: «presente» vs. «activa». Si el profesor se refiere a actividad, la respuesta sería M (C)."),
+Q(3,"Cuando células en fase inicial de G1 se fusionan con células en fase S, ¿cuál de los siguientes eventos se espera que ocurra?",["Citocinesis en las células en fase S","Condensación de cromosomas en las células en fase S","Replicación del ADN en las células G1","Transición a G0 de las células en G1","Formación de fibras en huso en las células G1"],"C","C","Los factores presentes en S inducen la replicación del ADN en el núcleo G1 (experimento de Rao y Johnson)."),
+Q(4,"El tiempo que necesita una célula para generar otra, corresponde al tiempo necesario para:",["crecer hasta duplicar su tamaño original.","replicar su ADN durante la fase S.","progresar a través de la fase M.","progresar a través de un ciclo celular completo.","realizar la transición de G0 a G1."],"D","D","Es el tiempo de generación: la duración de un ciclo celular completo."),
+Q(5,"¿Cuál de las siguientes es la secuencia correcta de las etapas de la mitosis?",["Profase—anafase—prometafase—metafase—telofase","Telofase—prometafase—profase—metafase—anafase","Prometafase—metafase—anafase—profase—telofase","Profase—prometafase—metafase—anafase—telofase","Anafase—prometafase—metafase—profase—telofase"],"D","D","Orden: profase, prometafase, metafase, anafase, telofase."),
+Q(6,"La condensación de los cromosomas indica que la célula ha entrado en:",["profase.","prometafase.","metafase.","anafase.","telofase."],"A","A","La condensación cromosómica marca el inicio de la profase."),
+Q(7,"¿Cuál de los siguientes eventos ocurre durante la prometafase?",["Acortamiento continuo de microtúbulos cinetocóricos","Formación de un anillo contráctil estimulado por Citoesqueleto","Duplicación del centrosoma","APC dirigiendo la degradación de la securina","Fragmentación de la envoltura nuclear"],"E","E","En la prometafase se fragmenta la envoltura nuclear y los cinetocoros capturan microtúbulos. La degradación de securina es metafase–anafase, el anillo contráctil es citocinesis y el centrosoma se duplica antes (S/G2)."),
+Q(8,"Cuando las cromátidas hermanas están en el huso mitótico en la metafase, están:",["las cromátidas hermanas están completando la replicación en numerosos replicones.","las cromátidas hermanas orientan la fragmentación de la envoltura nuclear.","cada cromátida hermana está sintetizando RNA.","cada cromátida hermana está siendo atraída hacia su polo respectivo.","las cromátidas hermanas se están descondensando."],"D","D","En metafase cada cinetocoro está unido a microtúbulos de un polo y es tirado hacia él, con fuerzas equilibradas."),
+Q(9,"Cada una de las siguientes afirmaciones sobre anafase es verdadera, EXCEPTO:",["La anafase es la etapa más corta de la mitosis.","durante la anafase inicial, cada cromosoma es atraído hacia su polo respectivo a medida que se acortan los microtúbulos del cinetocoro.","durante la anafase tardía, los polos del huso se separan más a medida que se alargan los microtúbulos interpolares.","la anafase B puede coincidir con la anafase A o ser una continuación, según el tipo de célula","Todas las opciones son correctas."],"E","E","A–D son verdaderas, así que la excepción es la opción E.","Diseño ambiguo: en un «EXCEPTO», «todas son correctas» solo funciona como clave si A–D son verdaderas (lo son)."),
+Q(10,"Una célula mutante, en la que sus cromátidas hermanas se desgarran en lugar de separarse correctamente en la anafase probablemente sea deficiente en:",["Cdk mitótico.","ciclina mitótica.","Complejo APC.","Topoisomerasa II.","cargadores de helicasa."],"C","D","Sin topoisomerasa II las cromátidas quedan entrelazadas (catenadas) y se desgarran al ser jaladas. Sin APC no habría anafase: la securina no se degrada y no se separan."),
+Q(11,"¿Una célula adulta humana que posee 48 cromosomas en total, en la profase de la mitosis contará con ____ Cromosomas?",["12","24","48","72","96"],"E","C","El número de cromosomas no cambia en profase (48); lo que se duplicó es el ADN: 96 cromátidas. Nota: el humano real tiene 46, el enunciado usa 48 como dato hipotético."),
+Q(12,"Cada uno de las siguientes son procesos relacionados con los microtúbulos durante la mitosis, EXCEPTO:",["Acortar de los microtúbulos del cinetocoro.","Halar de los microtúbulos del cinetocoro en los centrosomas.","Empujar microtúbulos polares para anafase B.","Halar los microtúbulos astrales hacia los polos celulares.","Todas las anteriores son actividades de los microtúbulos."],"E","E","A–D describen actividades reales de microtúbulos (anafase A y B, tracción astral), por lo que la excepción es E.","Mismo diseño ambiguo que la 9; la redacción de B y D es poco clara."),
+Q(13,"Uno de los eventos más importantes durante el inicio de la apoptosis es",["Fragmentación nuclear","Degradación de la membrana nuclear","Reciclaje de las enzimas lisosomales","Fagocitosis vía macrófagos","Salida del Citocromo C mitocondrial hacia el citoplasma"],"E","E","La liberación de citocromo c forma el apoptosoma y activa la caspasa-9: es el evento iniciador clave."),
+Q(14,"Las ciclinas modulan la progresión de las células a través del ciclo celular directamente al:",["activar de las proteínas G.","ser receptores del factor de crecimiento.","activar proteínas quinasas que son reguladores críticos de la división celular.","degradar histonas.","activar genes necesarios para la replicación del ADN."],"C","C","Las ciclinas se unen y activan a las Cdk, que son quinasas reguladoras del ciclo."),
+Q(15,"Un punto de control de células eucariotas en la transición G2-M evalúa el estado de:",["replicación del ADN.","Unión cromosómica a microtúbulos cinetocóricos.","abundancia de nutrientes.","Degradación de ciclinas mitóticas.","presencia de factores de crecimiento."],"B","A","El punto G2/M verifica replicación completa y ausencia de daño en el ADN. La unión cinetocoro–microtúbulo se vigila en el punto de ensamblaje del huso (metafase–anafase)."),
+Q(16,"¿Cuál de las siguientes fases es determinante para que la célula entre en G0 o continúe con el ciclo celular?",["Fase G1","Fase S","Fase G2","Fase M separación de cromosomas","Fase M citocinesis"],"A","A","El punto de restricción está en G1: allí se decide continuar o salir a G0."),
+Q(17,"¿En cuál de las siguientes fases pasan la mayor parte de su tiempo las células eucariotas adultas en división?",["Metafase","Profase","Telofase","Interfase","Anafase"],"D","D","La interfase (G1+S+G2) ocupa la mayor parte del ciclo."),
+Q(18,"La fase del ciclo celular que varía más en duración en los diferentes tipos celulares adultos es:",["G1.","S.","G2.","G0","M"],"A","A","G1 es la fase más variable entre tipos celulares."),
+Q(19,"Cada uno de los siguientes eventos inhibiría la progresión celular EXCEPTO:",["Daño al ADN durante la replicación.","fosforilación de complejo quinasa Cdk-M.","Deleción de complejo APC durante fase M.","Acción de la proteína Rb durante G1.","Pérdida de factores de crecimiento."],"D","B","Rb activo frena G1→S, el daño al ADN activa puntos de control, sin APC no se sale de mitosis y sin factores de crecimiento no se pasa el punto de restricción: todo inhibe. La fosforilación activadora de Cdk-M promueve el avance.","Ambigua: la fosforilación inhibitoria por Wee1 también frenaría. Mi clave asume fosforilación activadora."),
+Q(20,"Degradación de ________ es requerida para la separación de las cromátidas.",["condensina","ciclina mitótica","securina","ubiquitina ligasa","histona H3"],"C","C","El APC ubiquitina la securina; al degradarse libera la separasa, que corta la cohesina."),
+Q(21,"Durante el ciclo celular, la actividad de MPF",["Aumenta en S y disminuye en G2.","Aumenta en G2 y disminuye en G1.","Aumenta en M y disminuye en M.","Aumenta en M y disminuye en el punto de restricción.","Aumenta en G1 y disminuye en G2."],"C","C","MPF (ciclina B–Cdk1) se activa al entrar a M y cae hacia el final de M por degradación de la ciclina B vía APC.","Redacción literal «M … M»; es la única coherente, pero el enunciado es raro."),
+Q(22,"Cada uno de los siguientes, está involucrado en la regulación de la actividad mitótica de Cdk. EXCEPTO",["Síntesis y degradación de ciclinas.","Síntesis y degradación de Cdk.","Fosforilación de cdk.","Desfosforilación de Cdk.","Todos están involucrados en la regulación de la actividad mitótica de Cdk."],"B","B","La Cdk es constante; se sintetizan y degradan las ciclinas."),
+Q(23,"Una proteína de superficie de linfocitos citotóxicos puede promover mecanismos de autodestrucción en células específicas, al interactuar con:",["Receptores TGFβ.","Receptores CD95.","Receptores EGF.","Bcl-2.","Ninguna opción es correcta."],"B","B","El ligando Fas (FasL) del linfocito T citotóxico se une al receptor CD95 (Fas) de la célula diana."),
+Q(24,"Cada una de las siguientes afirmaciones sobre la muerte celular programada estimulada por CD95 es verdadera, EXCEPTO",["La unión del ligando CD95 con el receptor CD95 estimula el reclutamiento de proteínas adaptadoras.","las proteínas adaptadoras estimulan la vía PI3K-AKT.","el reclutamiento de receptores a los sitios de agrupación de receptores activa la acción de la caspasa iniciadora (caspasa 8).","las caspasas iniciadoras escinden proteolíticamente las procaspasas ejecutoras (procaspasa 3).","una cascada de caspasas da como resultado la escisión de muchos tipos de proteínas en la célula diana."],"B","B","Los adaptadores (FADD) reclutan caspasa-8. PI3K-AKT es una vía de supervivencia, no la activan."),
+Q(25,"Todas participan de los mecanismos de apoptosis, EXCEPTO:",["caspasas.","Señalización de muerte celular","mitocondria.","Bcl-2.","Actividad vía ubiquitina ligasa."],"E","E","Caspasas, señal de muerte, mitocondria y Bcl-2 son centrales. Matiz: las IAP son E3 ligasas que regulan caspasas, pero la intención del ítem es E."),
+Q(26,"En los siguientes eventos ocurre o está relacionado con apoptosis, a EXCEPCIÓN de:",["eliminación de tejido de tejido en exceso para moldear los dígitos durante el desarrollo.","disminución de las neuronas durante el desarrollo del cerebro.","destrucción las células infectadas por patógenos.","eliminación los glóbulos blancos.","generación de un tumor canceroso."],"B","E","Moldeado de dígitos, poda neuronal, eliminación de células infectadas y de leucocitos son apoptosis. Un tumor surge por evasión de la apoptosis; no es un evento apoptótico."),
+Q(27,"Cada uno de los siguientes ocurre durante la apoptosis de una célula, exceptuando:",["Externalización de la fosfatidilserina a la parte exterior de la membrana plasmática.","Fragmentación de ADN por acción de las DNAsas.","Formación de Blebs (región nuclear).","Ruptura de la célula, liberando contenido citoplasmático.","Formación de cuerpos apoptóticos."],"D","D","La ruptura con liberación del contenido es necrosis; en apoptosis hay cuerpos apoptóticos."),
+Q(28,"Cada uno de los siguientes es cierto sobre el Citocromo C en la apoptosis, excepto",["se libera de las mitocondrias.","promueve activación de las caspasas.","estimula la liberación de Ca2+ desde el retículo endoplásmico.","no se altera cuando aumenta la permeabilidad mitocondrial","se asocia con Apaf1 para formar un apoptosoma."],"C","D","El citocromo c se libera cuando aumenta la permeabilidad mitocondrial; D es falsa. C es verdadera (se une al receptor de IP3 del RE)."),
+Q(29,"¿Cuál de las siguientes afirmaciones sobre mitosis o meiosis es verdadera?",["Los cromosomas homólogos se separan en la profase I de la meiosis.","Los cromosomas homólogos se separan en la profase II de la meiosis.","Los cromosomas homólogos se separan en profase de mitosis.","Las cromátidas hermanas se separan en la profase I de la meiosis.","Las cromátidas hermanas se separan en la anafase II de la meiosis."],"E","E","Los homólogos se separan en anafase I; las cromátidas hermanas, en anafase II."),
+Q(30,"La meiosis se parece más a la mitosis en",["las fases de la meiosis I.","las fases de la meiosis II.","meiosis I, excepto por el apareamiento de homólogos.","meiosis II, excepto por el apareamiento de homólogos.","todas las fases de la meiosis I y la meiosis II."],"C","B","La meiosis II separa cromátidas hermanas como la mitosis. La meiosis I tiene sinapsis, entrecruzamiento y segregación de homólogos; no se reduce a «mitosis sin apareamiento».","Ambigua: D menciona un apareamiento que no existe en meiosis II. Mi clave es B; D sería la alternativa si el profesor lo exige."),
+Q(31,"Las nuevas combinaciones de material genético dan lugar a la variabilidad genética en los organismos que se reproducen sexualmente a través de",["eventos de cruce entre cromátidas homólogas no hermanas.","eventos de cruce entre cromátidas hermanas.","recombinación genética de óvulos y espermatozoides de individuos distintos.","recombinación genética de óvulos y espermatozoides de un individuo en el que se ha producido un entrecruzamiento y una variedad independiente de homólogos.","A, C y D contribuyen a la variabilidad genética."],"E","E","Entrecruzamiento entre no hermanas, segregación independiente y fecundación aportan variabilidad."),
+Q(32,"La etapa de la profase I en la que la ovogénesis de los mamíferos puede detenerse durante años es",["leptoteno.","cigoteno.","paquiteno.","diploteno.","diacinesis."],"D","D","Los ovocitos primarios se detienen en diploteno (dictiotene) hasta la pubertad."),
+Q(33,"¿Cuántas cromátidas están presentes en la profase I en una célula diploide con carga cromosómica 2n = 12?",["6","12","24","48","No se puede decir, se requiere más información."],"D","C","En profase I hay 12 cromosomas, cada uno con 2 cromátidas: 24."),
+Q(34,"Las personas con síndrome de Turner (monosomía X) tienen un solo cromosoma sexual: un solo cromosoma X. Tales individuos se producen cuando no se separan los gametos y posteriormente se fusionan con un gameto normal. ¿Cuál sería la combinación de cromosomas sexuales de un individuo producido por la fusión de un gameto normal con el cromosoma sexual del paciente con síndrome de Turner?",["XXX","XXY","XYY","XY","La opción A o la opción B serían un posible complemento cromosómico."],"E","E","La no disyunción da un gameto sin cromosoma sexual (→ X0) y otro con dos (XX o XY); con un gameto normal (X) resultan XXX o XXY.","El enunciado dice «no se separan los gametos»; probablemente quiso decir «cromosomas»."),
+Q(35,"Un toro Angus negro llamado Celio es heterocigoto (Bb) para el color del pelaje (B = negro y b = marrón). El color del pelaje negro de Celio es llamado",["genotipo.","estado heterocigoto.","estado de conversión de genes.","fenotipo.","estado homocigoto."],"D","D","El color observable es el fenotipo; Bb es el genotipo."),
+Q(36,"La meiosis I resulta en la formación de",["dos células diploides.","cuatro células diploides.","dos células haploides.","cuatro células haploides.","una célula tetraploide."],"A","C","La meiosis I es reduccional: produce dos células haploides (n), cada cromosoma aún con dos cromátidas. Las cuatro células haploides resultan al final de la meiosis II."),
+Q(37,"La meiosis implica",["una fase de replicación cromosómica y una división nuclear.","una fase de replicación cromosómica y dos divisiones nucleares.","dos fases de replicación cromosómica y una división nuclear.","dos fases de replicación cromosómica y dos divisiones nucleares.","El número de fases de replicación cromosómica y divisiones nucleares depende de si la célula es haploide o diploide."],"B","B","Una replicación (S) y dos divisiones (meiosis I y II)."),
+Q(38,"¿Durante qué etapa de la profase I se desarrolla completamente el complejo sinaptonémico?",["Leptoteno","Cigoteno","Paquiteno","diploteno","Diacinesis"],"B","C","Se forma en cigoteno y está completo en paquiteno; se desensambla en diploteno."),
+Q(39,"Los cromosomas homólogos se mantienen unidos por",["un complejo sinaptonémico.","centrómeros.","cinetocoros.","polos del huso.","enzimas específicas"],"B","A","El complejo sinaptonémico (y luego los quiasmas) une a los homólogos. Los centrómeros unen cromátidas hermanas."),
+Q(40,"Las dos vías apoptóticas conocidas son:",["Intrínseca","Extrínseca","Absoluta","Opciones A y B","Ninguna opción es valida"],"D","D","Vía intrínseca (mitocondrial) y extrínseca (receptores de muerte).")
+];
+const R={
+2:["Cdk = constante (siempre está); solo la ciclina sube y baja.","Fig. 17.12 (p.661): el círculo Cdk1 sigue ahí tras degradar la ciclina B. Texto p.664 y Fig. 17.14: el 1.er mecanismo es asociarse a ciclinas.","PDF confirma E: el enunciado dice «presente», no «activa». Solo sería C si el profe hablara de actividad."],
+9:["EXCEPTO + «todas correctas»: busca la mentirosa en A–D; si no hay, es E.","B–D: anafase A/B del Cap. 13 (Figs. 13.51–13.52, citadas en p.678). A: no está en el PDF (hecho general). Nada contradice al PDF.","E por eliminación. Riesgo: si el profe tuviera A por falsa, sería A."],
+10:["«Se desgarran» = siguen enredadas (catenadas) → topoisomerasa II.","p.671, último párrafo: el ADN replicado permanece entrelazado en S y G2 y se desenreda al condensar."],
+11:["Replicar duplica cromátidas, NO cromosomas: 48 cromosomas (96 cromátidas).","Fig. 17.33 (p.680): cada cromosoma = 2 cromátidas hermanas tras la replicación."],
+12:["Todas son dinámica real de microtúbulos → E.","p.676 (verde): motores llevan cromosomas al extremo «menos» en el centrosoma; Fig. 17.28 (cinetocóricos, interpolares, astrales). Anafase B: Cap. 13.","A, B y D salen del PDF; C (anafase B) del Cap. 13. Ninguna es falsa → E."],
+15:["G2/M pregunta: ¿ya copié y reparé mi ADN? El huso se vigila después, en M.","p.656 (verde): «G2 impide el comienzo de la mitosis…» y Fig. 17.7: STOP en G2 = ADN dañado/no replicado; STOP en M = alineación."],
+19:["EXCEPTO: busca lo que EMPUJA el ciclo. Rb = freno; fosforilación activadora = acelerador.","p.666–667: Rb «actúa como represor» (frena G1→S); p.661: Cdk1 se activa por fosforilación (Thr161).","B es la única salida: A, C, D y E frenan seguro. Ojo: Wee1 también fosforila (inhibe), pero ninguna otra opción empuja."],
+21:["MPF (ciclina B–Cdk1): se enciende al ENTRAR a M, se apaga al SALIR de M (APC/C degrada ciclina B).","p.661 (verde): en G2 los complejos están inactivos (Wee1) y se activan por Cdc25 en G2→M → B falsa. Fig. 17.10 (p.660) y Fig. 17.12.","C confirmada: B se cae porque en G2 el MPF aún está inactivo."],
+25:["4 pilares: señal → Bcl-2 → mitocondria → caspasas. La ubiquitina es regulador lateral.","Pilares: Figs. 18.6–18.7 (p.697–698). Ojo: IAP (p.698) y Mcl-1 ubicuitilado (p.701, tu subrayado) sí usan ubiquitina.","Enunciado flojo: el PDF muestra ubiquitina en apoptosis, pero es lo menos central; E por eliminación. Candidata a reclamo."],
+26:["Cáncer = FALLA de la apoptosis, no es un evento apoptótico.","p.692: hasta 50 % de neuronas muere por apoptosis (+ dedos y metamorfosis); p.696 (verde): células cancerosas no pueden sufrir apoptosis."],
+28:["Permeabilidad mitocondrial ↑ ⇒ sale el citocromo c. «No se altera» es la falsa.","Fig. 18.7 (p.698): Bax/Bak forman poros y liberan citocromo c → apoptosoma."],
+30:["Meiosis II = mitosis normal (separa cromátidas).","p.682 (párrafo de meiosis II) y pie de Fig. 17.33 (p.680): «meiosis II… se asemeja a una mitosis normal».","B literal en el PDF. C y D son trampas: añaden «apareamiento», que meiosis II no tiene."],
+33:["2n = 12 → 12 cromosomas × 2 cromátidas = 24 (en profase I ya se replicó).","Fig. 17.33 (p.680): replicación antes de meiosis I; cada cromosoma = 2 cromátidas."],
+34:["Turner X0 = gameto vacío; su «gemelo» tiene 2 sexuales (XX o XY) + gameto normal ⇒ XXX o XXY.","No está en estos PDF (no disyunción); se resuelve por lógica con la segregación de la meiosis (Fig. 17.33, p.680).","E por lógica. En rigor XYY también sería posible (falla paterna), pero E es la mejor opción."],
+36:["Meiosis I REDUCE (2n→n): dos haploides; las cuatro llegan tras meiosis II.","p.680 (verde): tras meiosis I cada hija tiene un solo miembro de cada par; Fig. 17.33."],
+38:["Se arma en cigoteno, COMPLETO en paquiteno, se desarma en diploteno.","p.681 (verde): el complejo sinaptonémico mantiene unidos los homólogos durante el paquiteno; pie de Fig. 17.34."],
+39:["Homólogos: complejo sinaptonémico. Hermanas: centrómero.","p.681 (verde): «mantiene a los cromosomas homólogos estrechamente unidos»."]
+};
+D.forEach(q=>{const r=R[q.n];if(r){q.p=r[0];q.d=r[1];if(r[2])q.f=r[2]}});
+let flt="all";
+const $=s=>document.querySelector(s);
+const ok=q=>q.m===q.k;
+const match=q=>flt==="all"||(flt==="ok"&&ok(q))||(flt==="ko"&&!ok(q))||(flt==="or"&&q.f);
+function txt(q,key){let t=q.n+") "+q.s+"\n"+q.o.map((o,i)=>L[i]+") "+o).join("\n");if(key)t+="\nRespuesta correcta: "+q.k+") "+q.o[L.indexOf(q.k)];return t}
+function render(){
+ const v=D.filter(match);
+ $("#list").innerHTML=v.map(q=>{
+  const opts=q.o.map((o,i)=>{const l=L[i];let c="opt",t="";
+   if(l===q.k){c+=" key";t+='<span class="tag k">clave</span>'}
+   if(l===q.m){if(!ok(q))c+=" bad";t+='<span class="tag '+(ok(q)?"mo":"m")+'">'+(ok(q)?"tu marca ✓":"tu marca ✗")+"</span>"}
+   return '<div class="'+c+'"><b>'+l+")</b><span>"+o+t+"</span></div>"}).join("");
+  return '<section class="q '+(ok(q)?"ok":"ko")+'" id="q'+q.n+'"><div class="hd"><p class="stem'+(q.f?"":"")+'">'+q.n+") "+q.s+'</p><button class="cp" data-c="'+q.n+'">Copiar</button></div>'+opts+
+  '<p class="v"><span class="res">'+(ok(q)?"Correcta":"Incorrecta")+"</span> · tu marca "+q.m+(ok(q)?"":", clave "+q.k)+". "+q.e+"</p>"+
+  (q.p?'<div class="pista">🔑 <b>Clave:</b> '+q.p+'</div><div class="donde">📍 <b>Búscalo en:</b> '+q.d+'</div>':"")+(q.f?'<div class="flag"><b>'+(R[q.n]&&R[q.n][2]?"Revisado en PDF:":"Revisar:")+'</b> '+q.f+"</div>":"")+"</section>"}).join("");
+ const a=D.filter(ok).length,b=D.length-a,c=D.filter(q=>q.f).length;
+ $("#stats").innerHTML=`<span class="st s-ok">${a} correctas</span><span class="st s-ko">${b} incorrectas</span><span class="st s-or">${c} dudosas</span>`;
+}
+function copy(t){const done=()=>{const e=$("#toast");e.textContent="Copiado";e.classList.add("s");setTimeout(()=>e.classList.remove("s"),1200)};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb)}else fb();
+ function fb(){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}a.remove()}}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.f){flt=t.dataset.f;document.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("on",b===t));render()}
+ else if(t.dataset.c){copy(txt(D[t.dataset.c-1],$("#wk").checked))}
+ else if(t.id==="cpv"){copy(D.filter(match).map(q=>txt(q,$("#wk").checked)).join("\n\n"))}
+ else if(t.id==="cpa"){copy(D.map(q=>txt(q,$("#wk").checked)).join("\n\n"))}
+ else if(t.id==="cpp"){copy($("#ap").textContent)}
+ else if(t.id==="th"){const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#17171a";r.dataset.theme=d?"light":"dark"}
+});
+render();
+</script></body></html>
